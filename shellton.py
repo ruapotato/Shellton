@@ -145,19 +145,30 @@ class ShelltonCLI:
                     if self.debug:
                         print(f"[DEBUG] Executing SQL: {sql}\n")
 
-                    # Special handling for shell_commands SELECT queries
-                    # The virtual table needs INSERT first, but model generates SELECT
-                    if sql.strip().upper().startswith('SELECT') and 'shell_commands' in sql.lower() and 'where command' in sql.lower():
-                        # Extract the command from the WHERE clause
-                        import re
-                        match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
-                        if match:
-                            command = match.group(1)
-                            # First INSERT to execute the command
-                            insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
-                            if self.debug:
-                                print(f"[DEBUG] Pre-executing: {insert_sql}\n")
-                            self.db.execute(insert_sql)
+                    # Special handling for writable virtual tables
+                    # These tables need INSERT first, but model generates SELECT
+                    import re
+
+                    if sql.strip().upper().startswith('SELECT'):
+                        # Handle shell_commands
+                        if 'shell_commands' in sql.lower() and 'where command' in sql.lower():
+                            match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
+                            if match:
+                                command = match.group(1)
+                                insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
+                                if self.debug:
+                                    print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                                self.db.execute(insert_sql)
+
+                        # Handle file_operations
+                        elif 'file_operations' in sql.lower() and 'where path' in sql.lower():
+                            match = re.search(r"WHERE\s+path\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
+                            if match:
+                                path = match.group(1)
+                                insert_sql = f"INSERT INTO file_operations (path, operation) VALUES ('{path}', 'read')"
+                                if self.debug:
+                                    print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                                self.db.execute(insert_sql)
 
                     results = self.db.execute(sql)
 
@@ -261,29 +272,29 @@ def main():
             if cli.debug:
                 print(f"[DEBUG] Executing SQL: {sql}\n")
 
-            # Special handling for shell_commands SELECT queries
-            if cli.debug:
-                print(f"[DEBUG] Checking if needs pre-execution...")
-                print(f"[DEBUG]   SQL lowercased: {sql.lower()}")
-                print(f"[DEBUG]   Starts with SELECT: {sql.strip().upper().startswith('SELECT')}")
-                print(f"[DEBUG]   Contains shell_commands: {'shell_commands' in sql.lower()}")
-                print(f"[DEBUG]   Contains 'where command': {'where command' in sql.lower()}\n")
+            # Special handling for writable virtual tables
+            import re
 
-            if sql.strip().upper().startswith('SELECT') and 'shell_commands' in sql.lower() and 'where command' in sql.lower():
-                import re
-                match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
-                if cli.debug:
-                    print(f"[DEBUG] Regex match result: {match}")
+            if sql.strip().upper().startswith('SELECT'):
+                # Handle shell_commands
+                if 'shell_commands' in sql.lower() and 'where command' in sql.lower():
+                    match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
                     if match:
-                        print(f"[DEBUG] Extracted command: {match.group(1)}\n")
-                if match:
-                    command = match.group(1)
-                    insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
-                    if cli.debug:
-                        print(f"[DEBUG] Pre-executing: {insert_sql}\n")
-                    result = cli.db.execute(insert_sql)
-                    if cli.debug:
-                        print(f"[DEBUG] INSERT result: {result}\n")
+                        command = match.group(1)
+                        insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
+                        if cli.debug:
+                            print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                        cli.db.execute(insert_sql)
+
+                # Handle file_operations
+                elif 'file_operations' in sql.lower() and 'where path' in sql.lower():
+                    match = re.search(r"WHERE\s+path\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
+                    if match:
+                        path = match.group(1)
+                        insert_sql = f"INSERT INTO file_operations (path, operation) VALUES ('{path}', 'read')"
+                        if cli.debug:
+                            print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                        cli.db.execute(insert_sql)
 
             results = cli.db.execute(sql)
 

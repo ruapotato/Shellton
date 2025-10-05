@@ -160,7 +160,24 @@ class SystemDatabase:
         """Execute SQL and return results"""
         try:
             cursor = self.conn.execute(sql)
-            description = cursor.getdescription()
+
+            # Try to get description - if cursor is exhausted, get rows first
+            try:
+                description = cursor.getdescription()
+            except Exception as desc_error:
+                if "completed execution" in str(desc_error):
+                    # Cursor exhausted - this means SELECT returned empty result
+                    # Re-execute to get a fresh cursor
+                    cursor = self.conn.execute(sql)
+                    try:
+                        description = cursor.getdescription()
+                    except:
+                        # Still failing - return empty list for SELECT queries
+                        if sql.strip().upper().startswith('SELECT'):
+                            return []
+                        return {"status": "success", "message": "Command completed"}
+                else:
+                    raise
 
             if description:
                 # This is a SELECT query - fetch results
