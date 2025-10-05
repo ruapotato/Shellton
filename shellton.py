@@ -10,6 +10,7 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 import argparse
+from system_db import SystemDatabase
 
 
 class ShelltonCLI:
@@ -43,6 +44,11 @@ class ShelltonCLI:
         )
 
         self.model.eval()
+
+        # Initialize virtual database
+        print("Initializing virtual database...")
+        self.db = SystemDatabase()
+
         print("✓ Shellton ready!\n")
 
     def translate(self, nl_query):
@@ -111,8 +117,28 @@ class ShelltonCLI:
                 sql = self.translate(nl_query)
                 print(f"→ {sql}")
                 print()
-                print("(SQL translation only - execution not yet implemented)")
-                print()
+
+                # Execute SQL
+                try:
+                    results = self.db.execute(sql)
+
+                    if results:
+                        for row in results:
+                            # Pretty print row
+                            if isinstance(row, dict):
+                                for key, value in row.items():
+                                    print(f"  {key}: {value}")
+                            elif hasattr(row, '_asdict'):  # Named tuple
+                                for key, value in row._asdict().items():
+                                    print(f"  {key}: {value}")
+                            else:
+                                print(f"  {row}")
+                        print()
+                    else:
+                        print("✓ Query executed successfully\n")
+
+                except Exception as e:
+                    print(f"✗ Execution error: {e}\n")
 
             except KeyboardInterrupt:
                 print("\n\nInterrupted. Type 'exit' to quit.")
