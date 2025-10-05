@@ -14,10 +14,14 @@ from system_db import SystemDatabase
 
 
 class ShelltonCLI:
-    def __init__(self, model_path):
+    def __init__(self, model_path, debug=False):
         """Initialize Shellton with fine-tuned model"""
+        self.debug = debug
+
         print("Loading Shellton...")
         print(f"Model: {model_path}")
+        if debug:
+            print("DEBUG MODE: Enabled")
 
         # Load tokenizer
         print("Loading tokenizer...")
@@ -64,6 +68,9 @@ class ShelltonCLI:
             "<|im_start|>assistant\n"
         )
 
+        if self.debug:
+            print(f"\n[DEBUG] Prompt:\n{prompt}\n")
+
         # Tokenize
         inputs = self.tokenizer(prompt, return_tensors="pt")
 
@@ -80,6 +87,9 @@ class ShelltonCLI:
         # Decode
         response = self.tokenizer.decode(outputs[0], skip_special_tokens=False)
 
+        if self.debug:
+            print(f"[DEBUG] Raw response:\n{response}\n")
+
         # Extract SQL - everything between last "assistant" and end token
         if "<|im_start|>assistant" in response:
             # Get everything after the last assistant marker
@@ -90,6 +100,9 @@ class ShelltonCLI:
             # Fallback: just clean the response
             sql = response.replace(prompt, "").strip()
             sql = sql.replace("<|im_end|>", "").replace("<|endoftext|>", "").strip()
+
+        if self.debug:
+            print(f"[DEBUG] Extracted SQL:\n{sql}\n")
 
         return sql
 
@@ -129,7 +142,14 @@ class ShelltonCLI:
 
                 # Execute SQL
                 try:
+                    if self.debug:
+                        print(f"[DEBUG] Executing SQL: {sql}\n")
+
                     results = self.db.execute(sql)
+
+                    if self.debug:
+                        print(f"[DEBUG] Results type: {type(results)}")
+                        print(f"[DEBUG] Results: {results}\n")
 
                     if results:
                         for row in results:
@@ -148,6 +168,10 @@ class ShelltonCLI:
 
                 except Exception as e:
                     print(f"✗ Execution error: {e}\n")
+                    if self.debug:
+                        import traceback
+                        print(f"[DEBUG] Full traceback:")
+                        traceback.print_exc()
 
             except KeyboardInterrupt:
                 print("\n\nInterrupted. Type 'exit' to quit.")
@@ -196,11 +220,16 @@ def main():
         default="models/qwen3-sql-v2-negatives-round2",
         help="Path to fine-tuned model (default: models/qwen3-sql-v2-negatives-round2)"
     )
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Enable debug mode to see prompts, responses, and execution details"
+    )
 
     args = parser.parse_args()
 
     # Create and run CLI
-    cli = ShelltonCLI(args.model)
+    cli = ShelltonCLI(args.model, debug=args.debug)
     cli.run()
 
 
