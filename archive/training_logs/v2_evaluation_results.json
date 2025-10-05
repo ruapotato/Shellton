@@ -1,0 +1,787 @@
+{
+  "accuracy": 96.15384615384616,
+  "correct": 125,
+  "total": 130,
+  "results": [
+    {
+      "nl_query": "check size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/hosts now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "show network interfaces please",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "please check size of /etc/group right now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/passwd right now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "please check size of /etc/group now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "show memory usage right now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "show network interfaces now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/passwd",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "display memory usage",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you read /etc/hosts for me",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you check SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/hosts",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "view /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "execute with 10 second limit right now",
+      "expected": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('long_running_task', 10000)",
+      "predicted": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('data_sync', 10000)",
+      "correct": false
+    },
+    {
+      "nl_query": "please get modification time of /etc/passwd",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "get modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "fetch modification time of /etc/hostname now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "show memory usage now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "please check size of /etc/group",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you check size of /etc/group",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/hosts right now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "execute df -h right now",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show current user right now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "filter running processes right now",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "correct": true
+    },
+    {
+      "nl_query": "check size of /etc/group right now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "show network interfaces right now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show NODE_PATH right now",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "count occurrences of word",
+      "expected": "INSERT INTO text_processing (input, operation, pattern) VALUES ('/tmp/file.txt', 'grep', 'word')",
+      "predicted": "INSERT INTO text_processing (input, operation, pattern) VALUES ('/tmp/file.txt', 'grep', 'word')",
+      "correct": true
+    },
+    {
+      "nl_query": "check size of /etc/group now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "show NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "check size of /etc/group please",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you read /etc/hosts please",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "get modification time of /etc/passwd",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "test size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "please could you get modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show network interfaces",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/passwd now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show memory usage now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you test size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "print memory usage for me",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "execute with 10 second limit",
+      "expected": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('long_running_task', 10000)",
+      "predicted": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('data_sync', 10000)",
+      "correct": false
+    },
+    {
+      "nl_query": "could you can you show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/hostname right now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/passwd for me",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "test size of /tmp/test.txt right now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you check size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "print memory usage",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "count lines in command output",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'wc -l /etc/passwd'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'wc -l /etc/hosts'",
+      "correct": false
+    },
+    {
+      "nl_query": "please test size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "please check SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/hosts",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "replace text in string",
+      "expected": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('hello world', 'sed', 'world', 'universe')",
+      "predicted": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('hello world', 'sed', 'world', 'universe')",
+      "correct": true
+    },
+    {
+      "nl_query": "can you check SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/passwd for me",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "backup database",
+      "expected": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "predicted": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/hostname please",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "backup database right now",
+      "expected": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "predicted": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "correct": true
+    },
+    {
+      "nl_query": "could you show NODE_PATH right now",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "show network interfaces",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "view /etc/hosts now",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/hostname now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify size of /tmp/test.txt for me",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify SHELL value for me",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show memory usage right now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/passwd",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/hosts",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "search system logs for me",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('grep -i error /var/log/syslog')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('grep -i error /var/log/syslog')",
+      "correct": true
+    },
+    {
+      "nl_query": "print network interfaces",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "read /etc/hosts for me",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "get modification time of /etc/hosts",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show memory usage",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify SHELL value please",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show current user now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you show NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "check SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "execute df -h now",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show current user please",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/hosts now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "fetch modification time of /etc/passwd",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "substitute pattern for me",
+      "expected": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('foo bar baz', 'sed', 'bar', 'qux')",
+      "predicted": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('foo bar baz', 'sed', 'bar', 'qux')",
+      "correct": true
+    },
+    {
+      "nl_query": "fetch modification time of /etc/hosts",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "please could you read /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "display network interfaces",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you show NODE_PATH now",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "please verify SHELL value",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show network interfaces",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "read /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you show memory usage",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you check size of /tmp/test.txt",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "backup database now",
+      "expected": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "predicted": "INSERT INTO file_operations (path, operation, destination) VALUES ('/var/lib/db.sqlite', 'copy', '/backup/db_$(date +%Y%m%d).sqlite')",
+      "correct": true
+    },
+    {
+      "nl_query": "display NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "check size of /etc/group",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "count occurrences of word for me",
+      "expected": "INSERT INTO text_processing (input, operation, pattern) VALUES ('/tmp/file.txt', 'grep', 'word')",
+      "predicted": "INSERT INTO text_processing (input, operation, pattern) VALUES ('/tmp/file.txt', 'grep', 'word')",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you get modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "show memory usage",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'free -h'",
+      "correct": true
+    },
+    {
+      "nl_query": "print network interfaces now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "please show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you check SHELL value now",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "please read /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "filter running processes now",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "correct": true
+    },
+    {
+      "nl_query": "execute df -h",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('df -h')",
+      "correct": true
+    },
+    {
+      "nl_query": "filter running processes",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('ps aux | grep python')",
+      "correct": true
+    },
+    {
+      "nl_query": "please can you show current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "print NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "could you read /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "please get modification time of /etc/passwd now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/passwd'",
+      "correct": true
+    },
+    {
+      "nl_query": "substitute pattern",
+      "expected": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('foo bar baz', 'sed', 'bar', 'qux')",
+      "predicted": "INSERT INTO text_processing (input, operation, pattern, replacement) VALUES ('test data here', 'sed', 'data', 'processed')",
+      "correct": false
+    },
+    {
+      "nl_query": "test size of /tmp/test.txt now",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/tmp/test.txt'",
+      "correct": true
+    },
+    {
+      "nl_query": "test size of /etc/group",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "execute with 10 second limit now",
+      "expected": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('long_running_task', 10000)",
+      "predicted": "INSERT INTO shell_commands (command, timeout_ms) VALUES ('data_sync', 10000)",
+      "correct": false
+    },
+    {
+      "nl_query": "fetch modification time of /etc/hosts now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show NODE_PATH now",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you read /etc/hosts",
+      "expected": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT content FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "fetch modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "print network interfaces right now",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'ip addr'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you get modification time of /etc/hostname",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hostname'",
+      "correct": true
+    },
+    {
+      "nl_query": "verify size of /etc/group",
+      "expected": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "predicted": "SELECT size_bytes FROM file_operations WHERE path = '/etc/group'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you check SHELL value right now",
+      "expected": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "predicted": "SELECT value FROM environment WHERE name = 'SHELL'",
+      "correct": true
+    },
+    {
+      "nl_query": "print current user",
+      "expected": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "predicted": "SELECT stdout FROM shell_commands WHERE command = 'whoami'",
+      "correct": true
+    },
+    {
+      "nl_query": "fetch modification time of /etc/hosts right now",
+      "expected": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "predicted": "SELECT modified FROM file_operations WHERE path = '/etc/hosts'",
+      "correct": true
+    },
+    {
+      "nl_query": "can you show NODE_PATH",
+      "expected": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "predicted": "SELECT value FROM environment WHERE name = 'NODE_PATH'",
+      "correct": true
+    },
+    {
+      "nl_query": "search system logs",
+      "expected": "INSERT INTO shell_commands (command) VALUES ('grep -i error /var/log/syslog')",
+      "predicted": "INSERT INTO shell_commands (command) VALUES ('grep -i error /var/log/syslog')",
+      "correct": true
+    }
+  ]
+}

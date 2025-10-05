@@ -1,0 +1,91 @@
+{
+  "best_global_step": 200,
+  "best_metric": 0.2156006395816803,
+  "best_model_checkpoint": "models/qwen3-sql-final/checkpoint-200",
+  "epoch": 5.0,
+  "eval_steps": 200,
+  "global_step": 355,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.7092198581560284,
+      "grad_norm": 0.7116055488586426,
+      "learning_rate": 9.592476489028213e-05,
+      "loss": 0.8186,
+      "step": 50
+    },
+    {
+      "epoch": 1.4113475177304964,
+      "grad_norm": 0.790037214756012,
+      "learning_rate": 8.025078369905956e-05,
+      "loss": 0.268,
+      "step": 100
+    },
+    {
+      "epoch": 2.1134751773049647,
+      "grad_norm": 0.6104686856269836,
+      "learning_rate": 6.4576802507837e-05,
+      "loss": 0.2305,
+      "step": 150
+    },
+    {
+      "epoch": 2.8226950354609928,
+      "grad_norm": 0.8623828887939453,
+      "learning_rate": 4.8902821316614424e-05,
+      "loss": 0.2156,
+      "step": 200
+    },
+    {
+      "epoch": 2.8226950354609928,
+      "eval_loss": 0.2156006395816803,
+      "eval_runtime": 2.101,
+      "eval_samples_per_second": 59.971,
+      "eval_steps_per_second": 15.231,
+      "step": 200
+    },
+    {
+      "epoch": 3.524822695035461,
+      "grad_norm": 0.825161874294281,
+      "learning_rate": 3.322884012539185e-05,
+      "loss": 0.209,
+      "step": 250
+    },
+    {
+      "epoch": 4.226950354609929,
+      "grad_norm": 0.8275482058525085,
+      "learning_rate": 1.755485893416928e-05,
+      "loss": 0.1985,
+      "step": 300
+    },
+    {
+      "epoch": 4.9361702127659575,
+      "grad_norm": 0.7139579057693481,
+      "learning_rate": 1.8808777429467086e-06,
+      "loss": 0.1994,
+      "step": 350
+    }
+  ],
+  "logging_steps": 50,
+  "max_steps": 355,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 5,
+  "save_steps": 200,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": true
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 684298728898560.0,
+  "train_batch_size": 4,
+  "trial_name": null,
+  "trial_params": null
+}
