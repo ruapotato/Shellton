@@ -73,14 +73,23 @@ class ShelltonCLI:
                 **inputs,
                 max_new_tokens=150,
                 do_sample=False,
-                pad_token_id=self.tokenizer.eos_token_id
+                pad_token_id=self.tokenizer.eos_token_id,
+                eos_token_id=self.tokenizer.eos_token_id
             )
 
         # Decode
-        response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+        response = self.tokenizer.decode(outputs[0], skip_special_tokens=False)
 
-        # Extract SQL (everything after "assistant")
-        sql = response.split("<|im_start|>assistant")[-1].strip()
+        # Extract SQL - everything between last "assistant" and end token
+        if "<|im_start|>assistant" in response:
+            # Get everything after the last assistant marker
+            sql = response.split("<|im_start|>assistant")[-1]
+            # Remove end tokens
+            sql = sql.replace("<|im_end|>", "").replace("<|endoftext|>", "").strip()
+        else:
+            # Fallback: just clean the response
+            sql = response.replace(prompt, "").strip()
+            sql = sql.replace("<|im_end|>", "").replace("<|endoftext|>", "").strip()
 
         return sql
 
