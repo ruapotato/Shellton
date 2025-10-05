@@ -160,22 +160,19 @@ class SystemDatabase:
         """Execute SQL and return results"""
         try:
             cursor = self.conn.execute(sql)
+            description = cursor.getdescription()
 
-            # Try to get column names
-            try:
-                description = cursor.getdescription()
-                if description:
-                    columns = [desc[0] for desc in description]
-                    rows = cursor.fetchall()
-                    # Return as list of dicts (may be empty list)
-                    return [dict(zip(columns, row)) for row in rows]
-                else:
-                    # No description - non-SELECT query (INSERT, UPDATE, DELETE)
-                    return {"status": "success", "message": "Command completed"}
-            except:
-                # Cursor exhausted or no description available
-                # This can happen with DELETE/UPDATE that match 0 rows
-                return {"status": "success", "message": "Command completed", "rows_affected": 0}
+            if description:
+                # This is a SELECT query - fetch results
+                columns = [desc[0] for desc in description]
+                rows = list(cursor)  # Convert cursor to list
+                # Return as list of dicts (may be empty list)
+                return [dict(zip(columns, row)) for row in rows]
+            else:
+                # No description - non-SELECT query (INSERT, UPDATE, DELETE)
+                # Consume the cursor to complete the operation
+                list(cursor)
+                return {"status": "success", "message": "Command completed"}
 
         except Exception as e:
             return {"error": str(e), "sql": sql}

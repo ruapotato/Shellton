@@ -145,6 +145,20 @@ class ShelltonCLI:
                     if self.debug:
                         print(f"[DEBUG] Executing SQL: {sql}\n")
 
+                    # Special handling for shell_commands SELECT queries
+                    # The virtual table needs INSERT first, but model generates SELECT
+                    if sql.strip().upper().startswith('SELECT') and 'shell_commands' in sql.lower() and 'where command' in sql.lower():
+                        # Extract the command from the WHERE clause
+                        import re
+                        match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
+                        if match:
+                            command = match.group(1)
+                            # First INSERT to execute the command
+                            insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
+                            if self.debug:
+                                print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                            self.db.execute(insert_sql)
+
                     results = self.db.execute(sql)
 
                     if self.debug:
@@ -225,12 +239,88 @@ def main():
         action="store_true",
         help="Enable debug mode to see prompts, responses, and execution details"
     )
+    parser.add_argument(
+        "-e", "--execute",
+        type=str,
+        help="Execute a single natural language query and exit"
+    )
 
     args = parser.parse_args()
 
-    # Create and run CLI
+    # Create CLI
     cli = ShelltonCLI(args.model, debug=args.debug)
-    cli.run()
+
+    # Single query mode
+    if args.execute:
+        sql = cli.translate(args.execute)
+        print(f"→ {sql}")
+        print()
+
+        # Execute SQL
+        try:
+            if cli.debug:
+                print(f"[DEBUG] Executing SQL: {sql}\n")
+
+            # Special handling for shell_commands SELECT queries
+            if cli.debug:
+                print(f"[DEBUG] Checking if needs pre-execution...")
+                print(f"[DEBUG]   SQL lowercased: {sql.lower()}")
+                print(f"[DEBUG]   Starts with SELECT: {sql.strip().upper().startswith('SELECT')}")
+                print(f"[DEBUG]   Contains shell_commands: {'shell_commands' in sql.lower()}")
+                print(f"[DEBUG]   Contains 'where command': {'where command' in sql.lower()}\n")
+
+            if sql.strip().upper().startswith('SELECT') and 'shell_commands' in sql.lower() and 'where command' in sql.lower():
+                import re
+                match = re.search(r"WHERE\s+command\s*=\s*['\"]([^'\"]+)['\"]", sql, re.IGNORECASE)
+                if cli.debug:
+                    print(f"[DEBUG] Regex match result: {match}")
+                    if match:
+                        print(f"[DEBUG] Extracted command: {match.group(1)}\n")
+                if match:
+                    command = match.group(1)
+                    insert_sql = f"INSERT INTO shell_commands (command) VALUES ('{command}')"
+                    if cli.debug:
+                        print(f"[DEBUG] Pre-executing: {insert_sql}\n")
+                    result = cli.db.execute(insert_sql)
+                    if cli.debug:
+                        print(f"[DEBUG] INSERT result: {result}\n")
+
+            results = cli.db.execute(sql)
+
+            if cli.debug:
+                print(f"[DEBUG] Results type: {type(results)}")
+                print(f"[DEBUG] Results: {results}\n")
+
+            if results:
+                if isinstance(results, list):
+                    for row in results:
+                        if isinstance(row, dict):
+                            for key, value in row.items():
+                                print(f"  {key}: {value}")
+                        elif hasattr(row, '_asdict'):
+                            for key, value in row._asdict().items():
+                                print(f"  {key}: {value}")
+                        else:
+                            print(f"  {row}")
+                    print()
+                elif isinstance(results, dict):
+                    if 'error' in results:
+                        print(f"✗ Error: {results['error']}\n")
+                    else:
+                        for key, value in results.items():
+                            print(f"  {key}: {value}")
+                        print()
+            else:
+                print("✓ Query executed successfully\n")
+
+        except Exception as e:
+            print(f"✗ Execution error: {e}\n")
+            if cli.debug:
+                import traceback
+                traceback.print_exc()
+    else:
+        # Interactive mode
+        cli.run()
 
 
 if __name__ == "__main__":
